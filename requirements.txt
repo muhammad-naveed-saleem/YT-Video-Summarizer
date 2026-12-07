@@ -1,0 +1,5 @@
+python-dotenv
+youtube-transcript-api
+langchain
+langchain-core
+langchain-groq
