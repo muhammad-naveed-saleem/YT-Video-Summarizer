@@ -194,7 +194,7 @@ POST /api/summarize
 Content-Type: application/json
 
 {
-  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "url": "https://youtu.be/d7AMvoacg_Q?si=53vH3e9mGuvBq_Xn",
   "languages": ["en"]
 }
 ```
@@ -284,9 +284,4 @@ GitHub: [muhammad-naveed-saleem](https://github.com/muhammad-naveed-saleem)
 
 ## License
 MIT
-# yt-video-summarizer
-# yt-video-summarizer
-# yt-video-summarizer
-# yt-video-summarizer
-# yt-video-summarizer
 # yt-video-summarizer
