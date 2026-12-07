@@ -281,6 +281,5 @@ Potential next steps include:
 GitHub: [muhammad-naveed-saleem](https://github.com/muhammad-naveed-saleem)
 
 ## License
-
-Add a license here when the repository license is selected.
+MIT
 # yt-video-summarizer
