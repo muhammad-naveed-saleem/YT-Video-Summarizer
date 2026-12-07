@@ -2,6 +2,8 @@
 
 VidBrief turns a long YouTube video into a clear, structured summary. Paste a video link, and the application extracts the available transcript and uses a Groq-hosted AI model to highlight the main ideas, key takeaways, topics, and notable tools or concepts.
 
+![alt text](images/VidBrief.png)
+
 **Live workflow:** YouTube link → transcript extraction → AI summary → readable web interface
 
 ## Why This Project Matters
@@ -282,4 +284,5 @@ GitHub: [muhammad-naveed-saleem](https://github.com/muhammad-naveed-saleem)
 
 ## License
 MIT
+# yt-video-summarizer
 # yt-video-summarizer
