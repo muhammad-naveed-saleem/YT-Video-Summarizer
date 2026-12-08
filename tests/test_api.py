@@ -1,5 +1,5 @@
 from fastapi.testclient import TestClient
-from api import app
+from backend.api import app
 
 client = TestClient(app)
 
@@ -11,8 +11,8 @@ def test_summarize_endpoint_bad_url():
 
 
 def test_summarize_endpoint_success(monkeypatch):
-    monkeypatch.setattr("api.get_transcript", lambda video_id, languages=None: "Sample transcript")
-    monkeypatch.setattr("api.summarize_transcript", lambda transcript: "## TL;DR\nSample summary.")
+    monkeypatch.setattr("backend.api.get_transcript", lambda video_id, languages=None: "Sample transcript")
+    monkeypatch.setattr("backend.api.summarize_transcript", lambda transcript: "## TL;DR\nSample summary.")
 
     response = client.post(
         "/api/summarize",

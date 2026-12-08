@@ -1,7 +1,7 @@
 {
-  "name": "mfp",
+  "name": "yt-synopsize",
   "version": "1.0.0",
-  "description": "VidBrief turns a long YouTube video into a clear, structured summary. Paste a video link, and the application extracts the available transcript and uses a Groq-hosted AI model to highlight the main ideas, key takeaways, topics, and notable tools or concepts.",
+  "description": "yt-synopsize turns a long YouTube video into a clear, structured summary. Paste a video link, and the application extracts the available transcript and uses a Groq-hosted AI model to highlight the main ideas, key takeaways, topics, and notable tools or concepts.",
   "main": "index.js",
   "directories": {
     "doc": "docs",
@@ -12,16 +12,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/muhammad-naveed-saleem/YT-Video-Summarizer.git"
+    "url": "git+https://github.com/muhammad-naveed-saleem/yt-synopsize.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/muhammad-naveed-saleem/YT-Video-Summarizer/issues"
+    "url": "https://github.com/muhammad-naveed-saleem/yt-synopsize/issues"
   },
-  "homepage": "https://github.com/muhammad-naveed-saleem/YT-Video-Summarizer#readme",
+  "homepage": "https://github.com/muhammad-naveed-saleem/yt-synopsize#readme",
   "dependencies": {
     "playwright": "^1.65.2"
   }

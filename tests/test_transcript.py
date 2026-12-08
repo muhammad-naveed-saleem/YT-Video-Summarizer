@@ -1,4 +1,4 @@
-from transcript import extract_video_id, get_transcript
+from backend.transcript import extract_video_id, get_transcript
 
 
 class DummySnippet:
@@ -27,6 +27,6 @@ def test_extract_video_id_invalid_url():
 
 
 def test_get_transcript_joins_non_empty_snippets(monkeypatch):
-    monkeypatch.setattr("transcript.YouTubeTranscriptApi", DummyYouTubeTranscriptApi)
+    monkeypatch.setattr("backend.transcript.YouTubeTranscriptApi", DummyYouTubeTranscriptApi)
     result = get_transcript("dQw4w9WgXcQ", languages=["en"])
     assert result == "Hello world from Python tests."

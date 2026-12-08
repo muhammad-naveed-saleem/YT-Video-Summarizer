@@ -1,5 +1,5 @@
 import pytest
-from summarizer import summarize_transcript
+from backend.summarizer import summarize_transcript
 
 
 class DummyChain:
@@ -15,6 +15,6 @@ def test_summarize_transcript_rejects_empty_text():
 
 
 def test_summarize_transcript_returns_content(monkeypatch):
-    monkeypatch.setattr("summarizer.build_summarizer_chain", lambda: DummyChain())
+    monkeypatch.setattr("backend.summarizer.build_summarizer_chain", lambda: DummyChain())
     output = summarize_transcript("Python testing makes code safer.")
     assert output == "Summary of: Python testing makes"

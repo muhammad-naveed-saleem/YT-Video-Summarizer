@@ -2,10 +2,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from summarizer import summarize_transcript
-from transcript import extract_video_id, get_transcript
+from backend.summarizer import summarize_transcript
+from backend.transcript import extract_video_id, get_transcript
 
-app = FastAPI(title="YouTube Video Summarizer")
+app = FastAPI(title="yt-synopsize")
 
 app.add_middleware(
     CORSMiddleware,
