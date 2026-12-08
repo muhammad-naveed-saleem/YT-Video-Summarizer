@@ -293,3 +293,4 @@ MIT
 # yt-synopsize
 Contribute
 If you would like to contribute bug fixes, improvements, and new features back to yt-synopsize, please take a look at our Contributor's Guide to see how you can participate in this open source project.# yt-video-summarizer
+# yt-video-summarizer
