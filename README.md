@@ -1,14 +1,18 @@
-# VidBrief — AI YouTube Video Summarizer
+![yt-synopsize home screen](images/yt-synopsize-baner.svg)
+# yt-synopsize — AI YouTube Video Summarizer
 
-VidBrief turns a long YouTube video into a clear, structured summary. Paste a video link, and the application extracts the available transcript and uses a Groq-hosted AI model to highlight the main ideas, key takeaways, topics, and notable tools or concepts.
+yt-synopsize turns a long YouTube video into a clear, structured summary. Paste a video link, and the application extracts the available transcript and uses a Groq-hosted AI model to highlight the main ideas, key takeaways, topics, and notable tools or concepts.
 
-![VidBrief home screen](screenshots/home.png)
+Designed for fast information triage, yt-synopsize was built to cut through long recordings, ads, and filler, and to provide a clear, extensible summarization pipeline. It applies LLM summarization capabilities to turn dense video transcripts into concise, scannable insights for learners, researchers, and developers who want to grasp core ideas without watching every minute.
+
+If you are a developer or builder interested in agentic workflows, LLM pipelines, and practical AI tooling, feel free to explore the codebase, run the test suite, and build on it.
+
 
 **Live workflow:** YouTube link → transcript extraction → AI summary → readable web interface
 
 ## Why This Project Matters
 
-People often need useful information from a video without watching the entire recording. VidBrief demonstrates how AI can help reduce that time by transforming spoken content into easy-to-scan text.
+People often need useful information from a video without watching the entire recording. yt-synopsize demonstrates how AI can help reduce that time by transforming spoken content into easy-to-scan text.
 
 This project was built to showcase:
 
@@ -79,11 +83,12 @@ flowchart LR
 
 ```text
 MFP/
-├── api.py                 # FastAPI backend and API endpoint
-├── main.py                # Command-line application
-├── summarizer.py          # Groq/LangChain summary chain
-├── transcript.py          # YouTube URL and transcript handling
-├── rag_store.py           # Reserved for future retrieval features
+├── backend/
+│   ├── api.py             # FastAPI backend and API endpoint
+│   ├── main.py            # Command-line application
+│   ├── summarizer.py      # Groq/LangChain summary chain
+│   ├── transcript.py      # YouTube URL and transcript handling
+│   └── rag_store.py       # Reserved for future retrieval features
 ├── frontend/
 │   ├── index.html         # Browser page
 │   ├── app.js             # API requests and page interactions
@@ -109,8 +114,8 @@ Before running the project, install:
 ### 2. Download the Project
 
 ```powershell
-git clone https://github.com/muhammad-naveed-saleem/yt-video-summarizer.git
-cd yt-video-summarizer
+git clone https://github.com/muhammad-naveed-saleem/yt-synopsize.git
+cd yt-synopsize
 ```
 
 ### 3. Create a Virtual Environment
@@ -151,7 +156,8 @@ Use two terminal windows.
 ### Start the backend API
 
 ```powershell
-uvicorn api:app --reload
+cd ..
+uvicorn backend.api:app --reload
 ```
 
 The API will run at:
@@ -177,10 +183,10 @@ Paste a YouTube link and select **Summarize**.
 
 ## Command-Line Version
 
-VidBrief can also run without the browser interface:
+yt-synopsize can also run without the browser interface:
 
 ```powershell
-python main.py
+python -m backend.main
 ```
 
 Enter a YouTube URL when prompted. The summary will be printed in the terminal.
@@ -225,7 +231,7 @@ The test suite currently covers:
 
 ## Error Handling
 
-VidBrief displays a clear message when:
+yt-synopsize displays a clear message when:
 
 - The YouTube URL is invalid
 - The transcript cannot be found
@@ -276,7 +282,7 @@ Potential next steps include:
 - Responsive interface development
 - Git-based project organization
 
-## Author
+## Author / AI Engineer
 
 **Muhammad Naveed Saleem**
 
@@ -284,5 +290,6 @@ GitHub: [muhammad-naveed-saleem](https://github.com/muhammad-naveed-saleem)
 
 ## License
 MIT
-# yt-video-summarizer
-# yt-video-summarizer
+# yt-synopsize
+Contribute
+If you would like to contribute bug fixes, improvements, and new features back to yt-synopsize, please take a look at our Contributor's Guide to see how you can participate in this open source project.# yt-video-summarizer
