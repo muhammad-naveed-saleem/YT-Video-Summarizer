@@ -1,106 +1,67 @@
 ![yt-synopsize home screen](images/yt-synopsize-baner.svg)
+
 # yt-synopsize — AI YouTube Video Summarizer
 
-yt-synopsize turns a long YouTube video into a clear, structured summary. Paste a video link, and the application extracts the available transcript and uses a Groq-hosted AI model to highlight the main ideas, key takeaways, topics, and notable tools or concepts.
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain" />
+  <img src="https://img.shields.io/badge/Groq-F55036?style=for-the-badge" alt="Groq" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest" />
+  <img src="https://img.shields.io/badge/License-MIT-e03e36?style=for-the-badge" alt="MIT License" />
+</p>
+Watching long YouTube videos to extract key insights often wastes time on filler, repetitive intros, sponsorships, and channel self-promotion. At the same time, raw captions or transcripts are unstructured and difficult to scan quickly for study, research, or technical triage.
 
-Designed for fast information triage, yt-synopsize was built to cut through long recordings, ads, and filler, and to provide a clear, extensible summarization pipeline. It applies LLM summarization capabilities to turn dense video transcripts into concise, scannable insights for learners, researchers, and developers who want to grasp core ideas without watching every minute.
+Turn a YouTube video into a clean, structured summary. Paste a video link to extract its transcript and generate **TL;DR**, **Key Takeaways**, **Main Topics Covered**, and **Notable Terms or Tools**—without sponsors, intros, or filler.
 
-If you are a developer or builder interested in agentic workflows, LLM pipelines, and practical AI tooling, feel free to explore the codebase, run the test suite, and build on it.
+**Workflow:** YouTube URL → Transcript Extraction → AI Summary → Web UI or CLI
 
-
-**Live workflow:** YouTube link → transcript extraction → AI summary → readable web interface
-
-## Why This Project Matters
-
-People often need useful information from a video without watching the entire recording. yt-synopsize demonstrates how AI can help reduce that time by transforming spoken content into easy-to-scan text.
-
-This project was built to showcase:
-
-- Practical use of Generative AI
-- Integration of external APIs
-- A clean full-stack application structure
-- Basic testing and error handling
-- Environment-variable security for API keys
-- A responsive, user-friendly interface
-
-## What the Application Produces
-
-A summary is organized into useful sections:
-
-- **TL;DR** — a short overview of the video
-- **Key Takeaways** — the most important ideas and actions
-- **Main Topics Covered** — how the discussion is structured
-- **Notable Terms or Tools** — frameworks, concepts, or products mentioned
-
-The AI is prompted to remove repeated introductions, advertisements, sponsorship messages, and channel promotion while staying grounded in the transcript.
+---
 
 ## Features
 
-- Accepts standard YouTube, shortened, Shorts, and embed URLs
-- Extracts available video transcripts
-- Generates structured summaries with Groq and LangChain
-- Displays results in formatted Markdown
-- Provides clear loading, success, and error states
-- Includes a modern responsive interface
-- Supports direct use from a command-line interface
-- Includes automated API and summarizer tests
+- **Flexible URLs:** Supports standard YouTube links, `youtu.be`, Shorts, and embed URLs.
+- **Structured Summaries:** Outputs clean Markdown sections grounded in the transcript.
+- **Web UI + CLI:** Use the browser interface or run directly from your terminal (`python -m backend.main`).
+- **Tested & Modular:** Organized into `backend/`, `frontend/`, and `tests/` with automated test coverage.
 
-## Technology Used
+---
 
-| Part | Technology | Purpose |
-|---|---|---|
-| Backend API | Python, FastAPI | Receives requests and runs the summarization process |
-| AI Integration | Groq, LangChain | Generates summaries from transcript text |
-| Transcript Access | youtube-transcript-api | Retrieves the video transcript |
-| Configuration | python-dotenv | Loads secret settings from an environment file |
-| Frontend | HTML, CSS, JavaScript | Provides the browser interface |
-| Markdown Rendering | marked.js | Converts the AI response into formatted text |
-| Testing | pytest | Verifies important application behavior |
+## Tech Stack
 
-## How It Works
+| Layer | Badges |
+| :--- | :--- |
+| **Backend & API** | ![Python](https://img.shields.io/badge/Python_3.10+-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Uvicorn](https://img.shields.io/badge/Uvicorn-2F363D?style=flat-square) ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white) |
+| **AI & Transcripts** | ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white) ![Groq](https://img.shields.io/badge/Groq-F55036?style=flat-square) ![YouTube](https://img.shields.io/badge/YouTube_Transcript_API-FF0000?style=flat-square&logo=youtube&logoColor=white) ![Dotenv](https://img.shields.io/badge/python--dotenv-ECD53F?style=flat-square&logo=dotenv&logoColor=black) |
+| **Frontend** | ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Marked.js](https://img.shields.io/badge/marked.js-000000?style=flat-square&logo=markdown&logoColor=white) |
+| **Testing** | ![Pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![HTTPX](https://img.shields.io/badge/HTTPX-2B5B84?style=flat-square) |
 
-1. The user enters a YouTube video URL in the browser.
-2. The frontend sends the URL to the FastAPI backend.
-3. The backend extracts the video ID from the URL.
-4. `youtube-transcript-api` retrieves the transcript.
-5. LangChain sends the transcript to a Groq AI model.
-6. The model creates a structured summary.
-7. The backend returns the summary and video ID.
-8. The browser converts the result from Markdown and displays it clearly.
-
-```mermaid
-flowchart LR
-    A[YouTube URL] --> B[Web Interface]
-    B --> C[FastAPI Backend]
-    C --> D[Extract Video ID]
-    D --> E[Fetch Transcript]
-    E --> F[LangChain + Groq AI]
-    F --> G[Structured Summary]
-    G --> B
-```
+---
 
 ## Project Structure
 
 ```text
-MFP/
+yt-synopsize/
 ├── backend/
-│   ├── api.py             # FastAPI backend and API endpoint
-│   ├── main.py            # Command-line application
-│   ├── summarizer.py      # Groq/LangChain summary chain
-│   ├── transcript.py      # YouTube URL and transcript handling
+│   ├── api.py             # FastAPI server and /api/summarize endpoint
+│   ├── banner.py          # Terminal gradient ASCII banner
+│   ├── main.py            # CLI entry point
+│   ├── summarizer.py      # LangChain + Groq summarization chain
+│   ├── transcript.py      # URL parsing and transcript retrieval
 │   └── rag_store.py       # Reserved for future retrieval features
 ├── frontend/
-│   ├── index.html         # Browser page
-│   ├── app.js             # API requests and page interactions
-│   └── styles.css         # Responsive visual design
+│   ├── index.html
+│   ├── app.js
+│   └── styles.css
 ├── tests/
-│   ├── test_api.py        # API behavior tests
-│   ├── test_summarizer.py # Summarizer behavior tests
-│   └── test_transcript.py # URL and transcript tests
-├── requirements.txt       # Python dependencies
-└── README.md              # Project documentation
-```
-
+│   ├── test_api.py
+│   ├── test_summarizer.py
+│   └── test_transcript.py
+├── images/
+│   ├── yt-synopsize-baner.svg
+│   └── VidBrief.png
+└── requirements.txt
 ## Getting Started
 
 ### 1. Requirements
@@ -281,16 +242,34 @@ Potential next steps include:
 - Responsive interface development
 - Git-based project organization
 
-## Author / AI Engineer
 
-**Muhammad Naveed Saleem**
+## Author & License
 
-GitHub: [muhammad-naveed-saleem](https://github.com/muhammad-naveed-saleem)
+<p>
+  <a href="https://github.com/muhammad-naveed-saleem">
+    <img src="https://img.shields.io/badge/Muhammad_Naveed_Saleem-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  <a href="https://www.linkedin.com/in/m-naveed-saleem/">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="https://www.facebook.com/profile.php?id=61567463882305">
+    <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook" />
+  </a>
+  <a href="https://gitlab.com/m_naveed_saleem">
+    <img src="https://img.shields.io/badge/GitLab-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white" alt="GitLab" />
+  </a>
+  <a href="https://www.kaggle.com/muhamamdnaveed">
+    <img src="https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white" alt="Kaggle" />
+  </a>
+  <a href="https://www.instagram.com/muhammadnaveedjat">
+    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-e03e36?style=for-the-badge" alt="MIT License" />
+  </a>
+</p>
 
-## License
-MIT
-# yt-synopsize
-Contribute
-If you would like to contribute bug fixes, improvements, and new features back to yt-synopsize, please take a look at our Contributor's Guide to see how you can participate in this open source project.# yt-video-summarizer
-# yt-video-summarizer
+# Contribute
 
+If you are a developer or builder interested in agentic workflows, LLM pipelines, and practical AI tooling, feel free to explore the codebase, run the test suite, and build on it.
+BYE 
