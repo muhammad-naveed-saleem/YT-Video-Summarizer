@@ -147,8 +147,6 @@ Create a file named `.env` in the project folder and add:
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-Keep this file private. It is already excluded by `.gitignore`. Never place API keys directly inside source code or commit them to GitHub.
-
 ## Running the Application
 
 Use two terminal windows.
@@ -178,6 +176,7 @@ Then visit:
 ```text
 http://localhost:5500
 ```
+![yt-synopsize](images/VidBrief.png)
 
 Paste a YouTube link and select **Summarize**.
 
@@ -294,5 +293,4 @@ MIT
 Contribute
 If you would like to contribute bug fixes, improvements, and new features back to yt-synopsize, please take a look at our Contributor's Guide to see how you can participate in this open source project.# yt-video-summarizer
 # yt-video-summarizer
-# yt-video-summarizer
-# yt-video-summarizer
+
