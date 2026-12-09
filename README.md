@@ -11,9 +11,12 @@
   <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest" />
   <img src="https://img.shields.io/badge/License-MIT-e03e36?style=for-the-badge" alt="MIT License" />
 </p>
-Watching long YouTube videos to extract key insights often wastes time on filler, repetitive intros, sponsorships, and channel self-promotion. At the same time, raw captions or transcripts are unstructured and difficult to scan quickly for study, research, or technical triage.
+ 
+ ### Give me a YouTube link and get an instant summary in seconds.
+ 
+ Watching long YouTube videos to extract key insights often wastes time on filler, repetitive intros, sponsorships, and channel self-promotion. At the same time, raw captions or transcripts are unstructured and difficult to scan quickly for study, research, or technical triage.
 
-Turn a YouTube video into a clean, structured summary. Paste a video link to extract its transcript and generate **TL;DR**, **Key Takeaways**, **Main Topics Covered**, and **Notable Terms or Tools**—without sponsors, intros, or filler.
+
 
 **Workflow:** YouTube URL → Transcript Extraction → AI Summary → Web UI or CLI
 
@@ -216,28 +219,13 @@ A transcript may be unavailable for private, newly uploaded, restricted, or vide
 - The application does not store transcripts or summaries in this version.
 - Production deployment should add authentication, request limits, and restricted CORS settings.
 
-## Future Improvements
-
-Potential next steps include:
-
-- Multi-language summaries
-- Longer-video chunking
-- Automatic chapter generation
-- Transcript download or copy options
-- Pinecone or vector database support for follow-up questions
-- User accounts and saved summaries
-- Docker deployment
-- Cloud hosting and usage analytics
-
 ## Technical Skills Demonstrated
 
 - REST API development with FastAPI
 - Prompt engineering for grounded AI summaries
-- Groq model integration through LangChain
 - Third-party API integration
 - Secure environment configuration
 - Frontend and backend communication
-- JSON and Markdown processing
 - Automated testing with pytest
 - Responsive interface development
 - Git-based project organization
